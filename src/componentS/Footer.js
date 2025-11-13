@@ -9,10 +9,10 @@ const Footer = () => {
   return (
     <footer style={styles.footer}>
       <div style={styles.container}>
-        <p>© {currentYear} Your Company Name. All rights reserved.</p>
+        <p>© {currentYear} ash. All rights reserved.</p>
         <div style={styles.links}>
           <a href="/about" style={styles.link}>About</a>
-          <a href="/contact" style={styles.link}>Contact</a>
+          <a href="0929494039" style={styles.link}>Contact</a>
           <a href="/privacy" style={styles.link}>Privacy Policy</a>
         </div>
       </div>

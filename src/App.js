@@ -1,34 +1,35 @@
-import React from "react";
+// src/App.jsx
+import React, { useState } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+
 import Navbar from "./componentS/Navbar";
-
-import Employee from './componentS/Employee';
-import Company from "./componentS/company"
- import Hme from "./componentS/Hme"
-import Candidate  from "./componentS/Candidate"
- import Dipartment from "./componentS/DipartmentTable"
-
+import Dashboard from "./componentS/Dashboard";
+import Employee from "./componentS/Employee";
+import Company from "./componentS/company";
+import Candidate from "./componentS/Candidate";
+import DepartmentTable from "./componentS/DepartmentTable";
+ // renamed file to DepartmentTable.jsx
+import Footer from "./componentS/Footer";
 
 function App() {
+  const [companies, setCompanies] = useState([]);
+
   return (
     <Router>
       <Navbar />
       <Routes>
-         <Route path="/about" element={<Employee />} /> 
-         <Route path="/Company" element={<Company />} />
-        <Route path="/Candidate" element={<Candidate />} />
-         <Route path="/Dipartment" element={<Dipartment />} /> 
-         <Route path="/Hme" element={<Hme />} />
-        
+        <Route path="/" element={<Dashboard />} />
+        <Route
+          path="/company"
+          element={<Company companies={companies} setCompanies={setCompanies} />}
+        />
+        <Route path="/employee" element={<Employee companies={companies} />} />
+        <Route path="/candidate" element={<Candidate />} />
+        <Route path="/DepartmentTable" element={<DepartmentTable />} />
       </Routes>
-      {/* <footer/> */}
-      
+      <Footer />
     </Router>
-     
-    
-     
   );
 }
 
 export default App;
-
